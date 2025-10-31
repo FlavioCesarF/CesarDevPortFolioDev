@@ -1,22 +1,21 @@
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+---
+import "../styles/global.css";
+import Background3D from "../components/Background3D.astro";
+---
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlavioDev Universe 🌌</title>
+  </head>
+  <body>
+    <Background3D />
+
+    <main class="hero">
+      <h1 class="glitch-text">Flavio Cesar Flores</h1>
+      <p class="subtitle">Desarrollador Web • Diseñador de Experiencias</p>
+      <a href="#projects" class="neon-btn">Explorar Universo</a>
+    </main>
+  </body>
+</html>

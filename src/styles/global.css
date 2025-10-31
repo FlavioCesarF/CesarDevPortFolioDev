@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@400;600&display=swap');
+
+:root {
+  --bg: #020202;
+  --accent: #00ffff;
+  --glow: 0 0 10px var(--accent), 0 0 30px var(--accent);
+  --text: #f0f0f0;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Poppins", sans-serif;
+  overflow: hidden;
+}
+
+/* 🔮 Hero Center */
+.hero {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+/* 💠 Glitch Text Effect */
+.glitch-text {
+  font-family: "Orbitron", sans-serif;
+  font-size: 3rem;
+  color: var(--accent);
+  text-shadow: var(--glow);
+  animation: flicker 2.5s infinite alternate;
+}
+
+@keyframes flicker {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
+  20%, 24%, 55% { opacity: 0.4; }
+}
+
+.subtitle {
+  margin-top: 0.5rem;
+  font-size: 1.2rem;
+  opacity: 0.8;
+}
+
+/* 🚀 Neon Button */
+.neon-btn {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 0.8rem 2rem;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: 50px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: var(--glow);
+}
+
+.neon-btn:hover {
+  background: var(--accent);
+  color: var(--bg);
+  box-shadow: 0 0 20px var(--accent), 0 0 50px var(--accent);
+}
