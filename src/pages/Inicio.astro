@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>César Flavio - Explorador Digital</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Galaxy Canvas Background */
+        #galaxy-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        /* Nebula overlays */
+        .nebula {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.3;
+            animation: float-nebula 20s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .nebula-1 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 0, 255, 0.4), transparent);
+            top: 10%;
+            left: 20%;
+        }
+
+        .nebula-2 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 245, 255, 0.4), transparent);
+            bottom: 20%;
+            right: 10%;
+            animation-delay: 7s;
+        }
+
+        .nebula-3 {
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(138, 43, 226, 0.3), transparent);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 14s;
+        }
+
+        @keyframes float-nebula {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(50px, -30px) scale(1.1); }
+            50% { transform: translate(-30px, 50px) scale(0.9); }
+            75% { transform: translate(40px, 20px) scale(1.05); }
+        }
+
+        /* Music Player */
+        .music-player {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1001;
+            background: rgba(10, 10, 30, 0.9);
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            border: 2px solid rgba(0, 245, 255, 0.5);
+            backdrop-filter: blur(20px);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .music-player:hover {
+            box-shadow: 0 10px 60px rgba(0, 245, 255, 0.4);
+        }
+
+        .music-toggle {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff00ff, #00f5ff);
+            border: none;
+            color: #fff;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .music-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.6);
+        }
+
+        .music-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .music-title {
+            font-size: 0.9rem;
+            color: #00f5ff;
+            font-weight: bold;
+        }
+
+        .music-artist {
+            font-size: 0.75rem;
+            color: #999;
+        }
+
+        .equalizer {
+            display: flex;
+            gap: 3px;
+            height: 20px;
+            align-items: flex-end;
+        }
+
+        .equalizer-bar {
+            width: 3px;
+            background: linear-gradient(180deg, #00f5ff, #ff00ff);
+            border-radius: 3px;
+            animation: equalize 0.8s ease-in-out infinite;
+        }
+
+        .equalizer-bar:nth-child(2) { animation-delay: 0.2s; }
+        .equalizer-bar:nth-child(3) { animation-delay: 0.4s; }
+        .equalizer-bar:nth-child(4) { animation-delay: 0.6s; }
+
+        @keyframes equalize {
+            0%, 100% { height: 5px; }
+            50% { height: 20px; }
+        }
+
+        /* Header */
+        header {
+            position: relative;
+            z-index: 10;
+            padding: 4rem 2rem 3rem;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%);
+        }
+
+        .header-title {
+            font-size: 5rem;
+            background: linear-gradient(135deg, #00f5ff, #ff00ff, #00f5ff);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 3s ease infinite, title-glow 2s ease-in-out infinite;
+            margin-bottom: 0.5rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+        }
+
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes title-glow {
+            0%, 100% { filter: brightness(1) drop-shadow(0 0 20px rgba(0, 245, 255, 0.5)); }
+            50% { filter: brightness(1.5) drop-shadow(0 0 40px rgba(255, 0, 255, 0.8)); }
+        }
+
+        .header-subtitle {
+            font-size: 1.6rem;
+            color: #00f5ff;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            animation: pulse 2s ease-in-out infinite;
+            margin-bottom: 1rem;
+        }
+
+        .header-tagline {
+            font-size: 1.2rem;
+            color: #bbb;
+            max-width: 700px;
+            margin: 1.5rem auto;
+            line-height: 1.8;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        /* About Me Section */
+        .about-section {
+            position: relative;
+            z-index: 5;
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .about-card {
+            background: rgba(10, 10, 30, 0.7);
+            border-radius: 30px;
+            padding: 3rem;
+            border: 2px solid rgba(0, 245, 255, 0.3);
+            backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(transparent, rgba(0, 245, 255, 0.1), transparent 30%);
+            animation: rotate 6s linear infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .about-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .about-title {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #ff00ff, #00f5ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text {
+            font-size: 1.15rem;
+            color: #ccc;
+            line-height: 2;
+            margin-bottom: 1rem;
+        }
+
+        .passion-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .passion-tag {
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(135deg, rgba(255, 0, 255, 0.2), rgba(0, 245, 255, 0.2));
+            border: 2px solid rgba(0, 245, 255, 0.5);
+            border-radius: 30px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .passion-tag:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 245, 255, 0.4);
+            border-color: #ff00ff;
+        }
+
+        /* Container */
+        .container {
+            position: relative;
+            z-index: 5;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Section Title */
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin: 4rem 0 3rem;
+            background: linear-gradient(135deg, #ff00ff, #00f5ff, #ff00ff);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 3s ease infinite;
+            font-weight: bold;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #00f5ff, transparent);
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            position: relative;
+            background: rgba(10, 10, 30, 0.7);
+            border-radius: 25px;
+            overflow: hidden;
+            border: 2px solid rgba(0, 245, 255, 0.2);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            backdrop-filter: blur(20px);
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(transparent, rgba(0, 245, 255, 0.1), transparent 30%);
+            animation: rotate 4s linear infinite;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
+        .project-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: rgba(255, 0, 255, 0.6);
+            box-shadow: 0 20px 60px rgba(255, 0, 255, 0.3), 0 0 80px rgba(0, 245, 255, 0.2);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, rgba(0, 245, 255, 0.15), rgba(255, 0, 255, 0.15));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-image::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(0, 245, 255, 0.2) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 50%, rgba(255, 0, 255, 0.2) 0%, transparent 50%);
+            animation: wave 8s ease-in-out infinite;
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.1); }
+        }
+
+        .project-content {
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+            background: rgba(10, 10, 30, 0.8);
+        }
+
+        .project-title {
+            font-size: 1.7rem;
+            color: #00f5ff;
+            margin-bottom: 0.8rem;
+            font-weight: bold;
+        }
+
+        .project-description {
+            color: #bbb;
+            line-height: 1.8;
+            margin-bottom: 1.2rem;
+            font-size: 1.05rem;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            margin-top: 1.2rem;
+        }
+
+        .tech-tag {
+            padding: 0.5rem 1rem;
+            background: rgba(0, 245, 255, 0.1);
+            border: 1px solid rgba(0, 245, 255, 0.4);
+            border-radius: 25px;
+            font-size: 0.9rem;
+            color: #00f5ff;
+            transition: all 0.3s ease;
+        }
+
+        .tech-tag:hover {
+            background: rgba(0, 245, 255, 0.2);
+            border-color: #00f5ff;
+            transform: translateY(-2px);
+        }
+
+        .project-link {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 0.9rem 2rem;
+            background: linear-gradient(135deg, #ff00ff, #00f5ff);
+            border-radius: 30px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: bold;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .project-link:hover::before {
+            left: 100%;
+        }
+
+        .project-link:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 30px rgba(255, 0, 255, 0.6);
+        }
+
+        /* Journey Timeline */
+        .journey-section {
+            position: relative;
+            max-width: 1000px;
+            margin: 4rem auto;
+            padding: 2rem;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, #ff00ff, #00f5ff);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            padding: 2rem;
+            background: rgba(10, 10, 30, 0.8);
+            border-radius: 20px;
+            border: 2px solid rgba(0, 245, 255, 0.3);
+            backdrop-filter: blur(20px);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.05);
+            border-color: #ff00ff;
+            box-shadow: 0 10px 40px rgba(255, 0, 255, 0.3);
+        }
+
+        .timeline-dot {
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, #ff00ff, #00f5ff);
+            border-radius: 50%;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 20px rgba(0, 245, 255, 0.6);
+            z-index: 10;
+        }
+
+        .timeline-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-title {
+            font-size: 1.5rem;
+            color: #00f5ff;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-description {
+            color: #bbb;
+            line-height: 1.6;
+        }
+
+        /* Skills Section */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+
+        .skill-orb {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(0, 245, 255, 0.5), rgba(255, 0, 255, 0.3));
+            border: 3px solid rgba(0, 245, 255, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            animation: float 4s ease-in-out infinite;
+            position: relative;
+            box-shadow: 0 0 30px rgba(0, 245, 255, 0.3);
+        }
+
+        .skill-orb:nth-child(odd) {
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(10deg); }
+        }
+
+        .skill-orb:hover {
+            transform: scale(1.3) translateY(-15px);
+            box-shadow: 0 0 50px rgba(0, 245, 255, 0.8), 0 0 100px rgba(255, 0, 255, 0.4);
+            border-color: #ff00ff;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            text-align: center;
+            margin: 5rem 0;
+            padding: 4rem;
+            background: radial-gradient(ellipse at center, rgba(255, 0, 255, 0.15) 0%, transparent 70%);
+            border-radius: 30px;
+            border: 1px solid rgba(0, 245, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-button {
+            display: inline-block;
+            padding: 1.2rem 3.5rem;
+            background: linear-gradient(135deg, #ff00ff, #00f5ff);
+            border-radius: 50px;
+            text-decoration: none;
+            color: #fff;
+            font-size: 1.3rem;
+            font-weight: bold;
+            transition: all 0.4s ease;
+            margin: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .contact-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .contact-button:hover {
+            transform: scale(1.15);
+            box-shadow: 0 0 50px rgba(255, 0, 255, 0.8);
+        }
+
+        /* Chatbot */
+        .chatbot-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        .chatbot-button {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff00ff, #00f5ff);
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 2rem;
+            box-shadow: 0 10px 40px rgba(255, 0, 255, 0.6);
+            transition: all 0.3s ease;
+            animation: bot-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes bot-pulse {
+            0%, 100% {
+                box-shadow: 0 10px 40px rgba(255, 0, 255, 0.6);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 10px 60px rgba(0, 245, 255, 0.8);
+                transform: scale(1.05);
+            }
+        }
+
+        .chatbot-button:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        .chatbot-window {
+            position: absolute;
+            bottom: 90px;
+            right: 0;
+            width: 400px;
+            height: 600px;
+            background: rgba(10, 10, 30, 0.95);
+            border-radius: 20px;
+            border: 2px solid rgba(0, 245, 255, 0.5);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chatbot-window.active {
+            display: flex;
+        }
+
+        .chatbot-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(255, 0, 255, 0.3), rgba(0, 245, 255, 0.3));
+            border-bottom: 1px solid rgba(0, 245, 255, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-header h3 {
+            margin: 0;
+            color: #00f5ff;
+            font-size: 1.3rem;
+        }
+
+        .chatbot-close {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .chatbot-close:hover {
+            color: #ff00ff;
+            transform: rotate(90deg);
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .chatbot-messages::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .chatbot-messages::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .chatbot-messages::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #ff00ff, #00f5ff);
+            border-radius: 10px;
+        }
+
+        .message {
+            padding: 1rem;
+            border-radius: 15px;
+            max-width: 80%;
+            animation: messageSlide 0.3s ease;
+        }
+
+        @keyframes messageSlide {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.bot {
+            background: linear-gradient(135deg, rgba(0, 245, 255, 0.2), rgba(255, 0, 255, 0.2));
+            border: 1px solid rgba(0, 245, 255, 0.4);
+            align-self: flex-start;
+        }
+
+        .message.user {
+            background: linear-gradient(135deg, rgba(255, 0, 255, 0.3), rgba(0, 245, 255, 0.3));
+            border: 1px solid rgba(255, 0, 255, 0.4);
+            align-self: flex-end;
+        }
+
+        .chatbot-input-container {
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.5);
+            border-top: 1px solid rgba(0, 245, 255, 0.3);
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chatbot-input {
+            flex: 1;
+            padding: 0.8rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 245, 255, 0.3);
+            border-radius: 25px;
+            color: #fff;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .chatbot-input:focus {
+            border-color: #00f5ff;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .chatbot-send {
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(135deg, #ff00ff, #00f5ff);
+            border: none;
+            border-radius: 25px;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .chatbot-send:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.6);
+        }
+
+        .typing-indicator {
+            display: flex;
+            gap: 5px;
+            padding: 1rem;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: #00f5ff;
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-10px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .header-title { font-size: 3rem; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .skill-orb { width: 110px; height: 110px; font-size: 0.95rem; }
+            .chatbot-window { width: 320px; height: 500px; }
+            .section-title { font-size: 2.2rem; }
+            .timeline::before { left: 30px; }
+            .timeline-item { flex-direction: column !important; align-items: flex-start; }
+            .timeline-content { width: calc(100% - 60px); margin-left: 60px; }
+            .timeline-dot { left: 30px; }
+            .music-player { top: 10px; right: 10px; padding: 0.7rem 1rem; }
+            .music-info { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Galaxy Canvas -->
+    <canvas id="galaxy-canvas"></canvas>
+
+    <!-- Nebulas -->
+    <div class="nebula nebula-1"></div>
+    <div class="nebula nebula-2"></div>
+    <div class="nebula nebula-3"></div>
+
+    <!-- Music Player -->
+    <div class="music-player">
+        <button class="music-toggle" id="music-toggle">▶️</button>
+        <div class="music-info">
+            <div class="music-title">Interstellar Journey</div>
+            <div class="music-artist">Epic Space Music</div>
+        </div>
+        <div class="equalizer" id="equalizer" style="display: none;">
+            <div class="equalizer-bar"></div>
+            <div class="equalizer-bar"></div>
+            <div class="equalizer-bar"></div>
+            <div class="equalizer-bar"></div>
+        </div>
+    </div>
+
+    <!-- Hidden YouTube Player -->
+    <iframe id="youtube-player" style="display:none;" allow="autoplay"></iframe>
+
+    <!-- Header -->
+    <header>
+        <h1 class="header-title">César Flavio</h1>
+        <p class="header-subtitle">Explorador Digital & Creador de Experiencias</p>
+        <p class="header-tagline">
+            Programador Full-Stack | Diseñador UX/UI | Data Analytics | Freelancer Apasionado
+        </p>
+    </header>
+
+    <!-- About Section -->
+    <div class="about-section">
+        <div class="about-card">
+            <div class="about-content">
+                <div class="about-title">🚀 Hola, soy César</div>
+                <p class="about-text">
+                    Soy un <strong>programador Junior Full-Stack</strong> y <strong>freelancer</strong> con una pasión infinita por crear 
+                    experiencias web innovadoras que cautiven a los usuarios. Mi enfoque va más allá del código: 
+                    me especializo en <strong>diseño UX/UI</strong> y en construir interfaces que no solo funcionen, 
+                    sino que dejen una impresión memorable.
+                </p>
+                <p class="about-text">
+                    Además del desarrollo web, me fascina el <strong>análisis de datos</strong>, transformando números 
+                    en insights accionables. Amo los <strong>retos</strong> que me empujan a evolucionar constantemente, 
+                    y sueño con viajar por el mundo, explorando nuevas culturas y perspectivas.
+                </p>
+                <p class="about-text">
+                    Como persona <strong>súper social</strong>, aspiro a ser <strong>docente</strong> o dar 
+                    <strong>charlas inspiradoras</strong>, compartiendo conocimiento y motivando a otros a 
+                    perseguir sus sueños. Cuando no estoy programando, probablemente esté con mis 
+                    <strong>gatos</strong> 🐱 o planeando mi próxima aventura.
+                </p>
+                
+                <div class="passion-tags">
+                    <div class="passion-tag">💻 Full-Stack Dev</div>
+                    <div class="passion-tag">🎨 UX/UI Design</div>
+                    <div class="passion-tag">📊 Data Analytics</div>
+                    <div class="passion-tag">🐱 Amante de Gatos</div>
+                    <div class="passion-tag">✈️ Viajero Soñador</div>
+                    <div class="passion-tag">🎤 Futuro Speaker</div>
+                    <div class="passion-tag">🔥 Retos & Innovación</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Container -->
+    <div class="container">
+        <!-- Projects Section -->
+        <h2 class="section-title">🌟 Proyectos Destacados</h2>
+        
+        <div class="projects-grid">
+            <!-- Project 1 -->
+            <div class="project-card">
+                <div class="project-image">🛒</div>
+                <div class="project-content">
+                    <h3 class="project-title">E-Commerce Futurista</h3>
+                    <p class="project-description">
+                        Plataforma de comercio electrónico con experiencia de usuario inmersiva, carrito inteligente, 
+                        sistema de recomendaciones y checkout optimizado para conversiones máximas.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">React</span>
+                        <span class="tech-tag">Node.js</span>
+                        <span class="tech-tag">MongoDB</span>
+                        <span class="tech-tag">Stripe</span>
+                        <span class="tech-tag">Tailwind</span>
+                    </div>
+                    <a href="#" class="project-link">Ver Proyecto →</a>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-card">
+                <div class="project-image">📊</div>
+                <div class="project-content">
+                    <h3 class="project-title">Dashboard Analytics Pro</h3>
+                    <p class="project-description">
+                        Panel de control con visualización de datos en tiempo real, gráficos interactivos, 
+                        reportes automatizados y predicciones con machine learning básico.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Vue.js</span>
+                        <span class="tech-tag">Chart.js</span>
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Firebase</span>
+                        <span class="tech-tag">WebSocket</span>
+                    </div>
+                    <a href="#" class="project-link">Ver Proyecto →</a>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="project-card">
+                <div class="project-image">🎨</div>
+                <div class="project-content">
+                    <h3 class="project-title">Portfolio 3D Inmersivo</h3>
+                    <p class="project-description">
+                        Experiencia de portfolio con modelos 3D interactivos, animaciones parallax suaves 
+                        y navegación intuitiva para artistas y creativos digitales.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Three.js</span>
+                        <span class="tech-tag">GSAP</span>
+                        <span class="tech-tag">WebGL</span>
+                        <span class="tech-tag">Blender</span>
+                    </div>
+                    <a href="#" class="project-link">Ver Proyecto →</a>
+                </div>
+            </div>
+
+            <!-- Project 4 -->
+            <div class="project-card">
+                <div class="project-image">📱</div>
+                <div class="project-content">
+                    <h3 class="project-title">App de Gestión Empresarial</h3>
+                    <p class="project-description">
+                        Sistema completo de gestión de proyectos con calendario compartido, asignación de tareas, 
+                        notificaciones push y colaboración en tiempo real para equipos distribuidos.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Angular</span>
+                        <span class="tech-tag">TypeScript</span>
+                        <span class="tech-tag">PostgreSQL</span>
+                        <span class="tech-tag">Redis</span>
+                    </div>
+                    <a href="#" class="project-link">Ver Proyecto →</a>
+                </div>
+            </div>
+
+            <!-- Project 5 -->
+            <div class="project-card">
+                <div class="project-image">🚀</div>
+                <div class="project-content">
+                    <h3 class="project-title">Landing Page Premium</h3>
+                    <p class="project-description">
+                        Sitio web corporativo de alto impacto con animaciones personalizadas, storytelling visual, 
+                        formularios avanzados y optimización SEO para máxima conversión.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Next.js</span>
+                        <span class="tech-tag">Tailwind CSS</span>
+                        <span class="tech-tag">Framer Motion</span>
+                        <span class="tech-tag">SEO</span>
+                    </div>
+                    <a href="#" class="project-link">Ver Proyecto →</a>
+                </div>
+            </div>
+
+            <!-- Project 6 -->
+            <div class="project-card">
+                <div class="project-image">📝</div>
+                <div class="project-content">
+                    <h3 class="project-title">Plataforma de Contenido</h3>
+                    <p class="project-description">
+                        CMS personalizado con editor WYSIWYG, gestión de medios avanzada, sistema de comentarios, 
+                        búsqueda semántica y analytics integrados.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Next.js</span>
+                        <span class="tech-tag">Sanity CMS</span>
+                        <span class="tech-tag">GraphQL</span>
+                        <span class="tech-tag">Algolia</span>
+                    </div>
+                    <a href="#" class="project-link">Ver Proyecto →</a>
+                </div>
+            </div>
+
+            <!-- Project 7 -->
+            <div class="project-card">
+                <div class="project-image">🎯</div>
+                <div class="project-content">
+                    <h3 class="project-title">Sistema de Reservas Online</h3>
+                    <p class="project-description">
+                        Aplicación para reservas y citas con calendario interactivo, pagos integrados, 
+                        recordatorios automáticos y panel administrativo completo.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">React</span>
+                        <span class="tech-tag">Express</span>
+                        <span class="tech-tag">MySQL</span>
+                        <span class="tech-tag">Twilio</span>
+                    </div>
+                    <a href="#" class="project-link">Ver Proyecto →</a>
+                </div>
+            </div>
+
+            <!-- Project 8 -->
+            <div class="project-card">
+                <div class="project-image">🎮</div>
+                <div class="project-content">
+                    <h3 class="project-title">Mini-Game Web Interactivo</h3>
+                    <p class="project-description">
+                        Juego web con física realista, sistema de puntuación, leaderboard global 
+                        y efectos visuales impactantes para engagement máximo.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">Canvas API</span>
+                        <span class="tech-tag">Socket.io</span>
+                        <span class="tech-tag">Matter.js</span>
+                    </div>
+                    <a href="#" class="project-link">Ver Proyecto →</a>
+                </div>
+            </div>
+
+            <!-- Project 9 -->
+            <div class="project-card">
+                <div class="project-image">📈</div>
+                <div class="project-content">
+                    <h3 class="project-title">Herramienta de Análisis de Datos</h3>
+                    <p class="project-description">
+                        Dashboard para análisis y visualización de grandes volúmenes de datos, 
+                        con filtros avanzados, exportación de reportes y predicciones automáticas.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Pandas</span>
+                        <span class="tech-tag">Flask</span>
+                        <span class="tech-tag">D3.js</span>
+                    </div>
+                    <a href="#" class="project-link">Ver Proyecto →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Journey Timeline -->
+        <div class="journey-section">
+            <h2 class="section-title">🛤️ Mi Viaje</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-icon">🌱</div>
+                        <h3 class="timeline-title">El Comienzo</h3>
+                        <p class="timeline-description">
+                            Descubrí mi pasión por la programación y el diseño web. Empecé a aprender 
+                            HTML, CSS y JavaScript de forma autodidacta, fascinado por crear experiencias digitales.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-icon">💼</div>
+                        <h3 class="timeline-title">Freelancer</h3>
+                        <p class="timeline-description">
+                            Comencé mi carrera como freelancer, trabajando en proyectos reales para clientes, 
+                            perfeccionando mis habilidades en desarrollo full-stack y diseño UX/UI.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-icon">📊</div>
+                        <h3 class="timeline-title">Data Analytics</h3>
+                        <p class="timeline-description">
+                            Expandí mis horizontes hacia el análisis de datos, aprendiendo Python, Pandas 
+                            y herramientas de visualización para convertir datos en insights valiosos.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-icon">🎨</div>
+                        <h3 class="timeline-title">Maestro del UX</h3>
+                        <p class="timeline-description">
+                            Me especialicé en crear experiencias de usuario memorables, estudiando psicología 
+                            del usuario, diseño de interacción y animaciones que enamoran.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-icon">🚀</div>
+                        <h3 class="timeline-title">Presente: Innovación Constante</h3>
+                        <p class="timeline-description">
+                            Hoy combino todas mis pasiones: desarrollo full-stack, diseño innovador y análisis de datos, 
+                            mientras sueño con viajar el mundo y compartir conocimiento como speaker.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-icon">🌍</div>
+                        <h3 class="timeline-title">Futuro: El Mundo Me Espera</h3>
+                        <p class="timeline-description">
+                            Mi meta es viajar por el mundo, dar charlas inspiradoras, enseñar a nuevas generaciones 
+                            y seguir creando experiencias digitales que transformen vidas.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Skills Section -->
+        <h2 class="section-title">✨ Arsenal Tecnológico</h2>
+        <div class="skills-container">
+            <div class="skill-orb">HTML5</div>
+            <div class="skill-orb">CSS3</div>
+            <div class="skill-orb">JavaScript</div>
+            <div class="skill-orb">React</div>
+            <div class="skill-orb">Node.js</div>
+            <div class="skill-orb">Vue.js</div>
+            <div class="skill-orb">Python</div>
+            <div class="skill-orb">MongoDB</div>
+            <div class="skill-orb">TypeScript</div>
+            <div class="skill-orb">Next.js</div>
+            <div class="skill-orb">Three.js</div>
+            <div class="skill-orb">Pandas</div>
+            <div class="skill-orb">UX/UI</div>
+            <div class="skill-orb">Figma</div>
+        </div>
+
+        <!-- Contact Section -->
+        <div class="contact-section">
+            <h2 class="section-title">🌟 ¿Listo para crear algo increíble?</h2>
+            <p style="font-size: 1.3rem; margin: 1.5rem 0; color: #bbb; line-height: 1.8;">
+                Transformemos tus ideas en experiencias digitales extraordinarias.<br>
+                ¡Conectemos y exploremos el universo digital juntos!
+            </p>
+            <a href="mailto:cesar@example.com" class="contact-button">📧 Email</a>
+            <a href="#" class="contact-button">💻 GitHub</a>
+            <a href="#" class="contact-button">💼 LinkedIn</a>
+            <a href="#" class="contact-button">🐱 Instagram</a>
+        </div>
+    </div>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container">
+        <div class="chatbot-button" id="chatbot-toggle">🤖</div>
+        <div class="chatbot-window" id="chatbot-window">
+            <div class="chatbot-header">
+                <h3>🚀 Asistente Virtual</h3>
+                <button class="chatbot-close" id="chatbot-close">✕</button>
+            </div>
+            <div class="chatbot-messages" id="chatbot-messages">
+                <div class="message bot">
+                    ¡Hola! 👋 Soy el asistente de César. ¿En qué puedo ayudarte hoy?
+                </div>
+            </div>
+            <div class="chatbot-input-container">
+                <input type="text" class="chatbot-input" id="chatbot-input" placeholder="Escribe tu mensaje...">
+                <button class="chatbot-send" id="chatbot-send">Enviar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // YouTube Music Player
+        const musicToggle = document.getElementById('music-toggle');
+        const equalizer = document.getElementById('equalizer');
+        const youtubePlayer = document.getElementById('youtube-player');
+        let isPlaying = false;
+
+        // Epic Space Music from YouTube
+        const youtubeVideoId = 'ScMzIvxBSi4'; // Epic Space Music
+
+        musicToggle.addEventListener('click', () => {
+            if (!isPlaying) {
+                youtubePlayer.src = `https://www.youtube.com/embed/${youtubeVideoId}?autoplay=1&loop=1&playlist=${youtubeVideoId}`;
+                musicToggle.textContent = '⏸️';
+                equalizer.style.display = 'flex';
+                isPlaying = true;
+            } else {
+                youtubePlayer.src = '';
+                musicToggle.textContent = '▶️';
+                equalizer.style.display = 'none';
+                isPlaying = false;
+            }
+        });
+
+        // Galaxy Canvas Animation
+        const canvas = document.getElementById('galaxy-canvas');
+        const ctx = canvas.getContext('2d');
+        
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.z = Math.random() * 1500;
+                this.size = Math.random() * 2;
+                this.color = Math.random() > 0.5 ? 'rgba(0, 245, 255,' : 'rgba(255, 0, 255,';
+            }
+
+            update() {
+                this.z -= 2;
+                if (this.z <= 0) {
+                    this.reset();
+                    this.z = 1500;
+                }
+            }
+
+            draw() {
+                const x = (this.x - canvas.width / 2) * (1000 / this.z) + canvas.width / 2;
+                const y = (this.y - canvas.height / 2) * (1000 / this.z) + canvas.height / 2;
+                const size = (1 - this.z / 1500) * this.size * 3;
+                const opacity = 1 - this.z / 1500;
+
+                ctx.fillStyle = this.color + opacity + ')';
+                ctx.beginPath();
+                ctx.arc(x, y, size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        const particles = [];
+        for (let i = 0; i < 500; i++) {
+            particles.push(new Particle());
+        }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            particles.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Parallax scrolling
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const nebulas = document.querySelectorAll('.nebula');
+            nebulas.forEach((nebula, index) => {
+                const speed = (index + 1) * 0.3;
+                nebula.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // 3D Tilt effect on project cards
+        const projectCards = document.querySelectorAll('.project-card');
+        projectCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 15;
+                const rotateY = (centerX - x) / 15;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-15px) scale(1.02)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+            });
+        });
+
+        // Chatbot functionality
+        const chatbotToggle = document.getElementById('chatbot-toggle');
+        const chatbotWindow = document.getElementById('chatbot-window');
+        const chatbotClose = document.getElementById('chatbot-close');
+        const chatbotInput = document.getElementById('chatbot-input');
+        const chatbotSend = document.getElementById('chatbot-send');
+        const chatbotMessages = document.getElementById('chatbot-messages');
+
+        chatbotToggle.addEventListener('click', () => {
+            chatbotWindow.classList.add('active');
+        });
+
+        chatbotClose.addEventListener('click', () => {
+            chatbotWindow.classList.remove('active');
+        });
+
+        function addMessage(text, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+            messageDiv.textContent = text;
+            chatbotMessages.appendChild(messageDiv);
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'typing-indicator';
+            typingDiv.id = 'typing-indicator';
+            typingDiv.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+            chatbotMessages.appendChild(typingDiv);
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        }
+
+        function removeTypingIndicator() {
+            const typingIndicator = document.getElementById('typing-indicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+        }
+
+        function getBotResponse(userMessage) {
+            const message = userMessage.toLowerCase();
+            
+            if (message.includes('hola') || message.includes('hi') || message.includes('hey')) {
+                return '¡Hola! 👋 ¿Cómo puedo ayudarte? Puedo contarte sobre César, sus proyectos, habilidades o sus sueños de viajar el mundo.';
+            }
+            else if (message.includes('quien es') || message.includes('sobre cesar') || message.includes('quien eres')) {
+                return '🚀 César es un programador Full-Stack Jr y freelancer apasionado. Le encanta crear experiencias web innovadoras, diseño UX/UI y análisis de datos. Es súper social, ama a los gatos 🐱 y sueña con viajar el mundo dando charlas inspiradoras.';
+            }
+            else if (message.includes('proyectos') || message.includes('portfolio') || message.includes('trabajos')) {
+                return '💼 César ha trabajado en diversos proyectos incluyendo e-commerce, dashboards analytics, portfolios 3D, sistemas de gestión, landing pages y herramientas de análisis de datos. Cada proyecto refleja su pasión por la innovación y experiencia de usuario. ¿Te gustaría saber más sobre alguno?';
+            }
+            else if (message.includes('habilidades') || message.includes('tecnologías') || message.includes('stack')) {
+                return '💻 César domina: HTML5, CSS3, JavaScript, React, Node.js, Vue.js, Python, MongoDB, TypeScript, Next.js, Three.js, Pandas, y herramientas de diseño UX/UI como Figma. Es Full-Stack y también especialista en Data Analytics.';
+            }
+            else if (message.includes('gatos') || message.includes('mascotas')) {
+                return '🐱 ¡César ama a los gatos! Son su compañía perfecta mientras programa. Cree que los gatos son programadores naturales: duermen mucho, son independientes y siempre encuentran bugs... en tu código.';
+            }
+            else if (message.includes('viajes') || message.includes('viajar') || message.includes('mundo')) {
+                return '✈️ Uno de los grandes sueños de César es viajar por el mundo, explorar diferentes culturas y paisajes. Aunque aún no ha visitado todos los lugares que desea, está trabajando duro para hacer realidad ese sueño. ¿Tienes alguna recomendación de destino?';
+            }
+            else if (message.includes('futuro') || message.includes('sueños') || message.includes('metas')) {
+                return '🌟 César sueña con ser docente o speaker, dando charlas inspiradoras y compartiendo su conocimiento con otros. Quiere seguir creando experiencias digitales innovadoras mientras viaja el mundo. ¡Su pasión es contagiosa!';
+            }
+            else if (message.includes('contacto') || message.includes('email') || message.includes('contratar') || message.includes('freelance')) {
+                return '📧 ¡Excelente! César está disponible para proyectos freelance. Puedes contactarlo por email o redes sociales. Es súper social, así que no dudes en escribirle. ¡Le encanta conocer gente nueva y colaborar en proyectos innovadores!';
+            }
+            else if (message.includes('ux') || message.includes('diseño') || message.includes('experiencia')) {
+                return '🎨 El diseño UX/UI es una de las grandes pasiones de César. No se trata solo de que funcione, sino de crear experiencias que enamoren al usuario. Estudia psicología del usuario, animaciones y cada detalle que haga la diferencia.';
+            }
+            else if (message.includes('data') || message.includes('análisis') || message.includes('datos')) {
+                return '📊 A César le fascina el análisis de datos. Usa Python, Pandas y herramientas de visualización para convertir datos en insights valiosos. Cree que los datos cuentan historias que pueden transformar negocios.';
+            }
+            else if (message.includes('retos') || message.includes('desafíos') || message.includes('aprendizaje')) {
+                return '🔥 César AMA los retos. Cada desafío es una oportunidad para aprender algo nuevo y superar sus límites. Su filosofía: "Si no te asusta un poco, no vale la pena hacerlo."';
+            }
+            else if (message.includes('social') || message.includes('charlas') || message.includes('enseñar')) {
+                return '🎤 César es súper social y le encanta conectar con personas. Aspira a ser docente o dar charlas inspiradoras, compartiendo su pasión por la tecnología y motivando a otros a perseguir sus sueños. ¡La enseñanza es su vocación!';
+            }
+            else if (message.includes('precio') || message.includes('costo') || message.includes('presupuesto')) {
+                return '💰 Los costos varían según la complejidad del proyecto. César ofrece presupuestos personalizados y flexibles. Te recomiendo contactarlo directamente para discutir tu proyecto y encontrar la mejor solución para ti.';
+            }
+            else if (message.includes('gracias') || message.includes('thank')) {
+                return '¡De nada! 😊 ¿Hay algo más que quieras saber sobre César o sus proyectos?';
+            }
+            else if (message.includes('adios') || message.includes('chau') || message.includes('bye')) {
+                return '👋 ¡Hasta pronto! No dudes en volver si tienes más preguntas. ¡Que tengas un día increíble!';
+            }
+            else {
+                return '🤔 Interesante pregunta. Te recomiendo contactar directamente a César para una respuesta más detallada. ¿Puedo ayudarte con algo más sobre sus proyectos, habilidades o su increíble viaje como desarrollador?';
+            }
+        }
+
+        function sendMessage() {
+            const message = chatbotInput.value.trim();
+            if (message === '') return;
+
+            addMessage(message, true);
+            chatbotInput.value = '';
+
+            showTypingIndicator();
+
+            setTimeout(() => {
+                removeTypingIndicator();
+                const response = getBotResponse(message);
+                addMessage(response);
+            }, 1000 + Math.random() * 1000);
+        }
+
+        chatbotSend.addEventListener('click', sendMessage);
+        chatbotInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Apply initial state and observe
+        document.querySelectorAll('.project-card, .skill-orb, .contact-section, .timeline-item, .about-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(50px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Add sparkle effect on mouse move
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.95) {
+                createSparkle(e.clientX, e.clientY);
+            }
+        });
+
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.style.position = 'fixed';
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+            sparkle.style.width = '4px';
+            sparkle.style.height = '4px';
+            sparkle.style.background = Math.random() > 0.5 ? '#00f5ff' : '#ff00ff';
+            sparkle.style.borderRadius = '50%';
+            sparkle.style.pointerEvents = 'none';
+            sparkle.style.zIndex = '9999';
+            sparkle.style.boxShadow = '0 0 10px currentColor';
+            sparkle.style.animation = 'sparkle 1s ease-out forwards';
+            
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => {
+                sparkle.remove();
+            }, 1000);
+        }
+
+        // Add sparkle animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes sparkle {
+                0% {
+                    opacity: 1;
+                    transform: scale(0) translateY(0);
+                }
+                50% {
+                    opacity: 1;
+                    transform: scale(1) translateY(-20px);
+                }
+                100% {
+                    opacity: 0;
+                    transform: scale(0.5) translateY(-40px);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
